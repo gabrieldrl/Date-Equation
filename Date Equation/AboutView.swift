@@ -50,9 +50,6 @@ struct AboutView: View {
                         .font(.title)
                         .fontWeight(.bold)
                         .padding()
-                    HStack {
-                        Text("Add something to check if the numbers have been used in the correct order.")
-                    }
                 }
             }
             .padding()
