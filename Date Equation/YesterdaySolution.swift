@@ -57,7 +57,7 @@ struct YesterdaySolution: View {
                         if firstValue == secondValue {
                             if before.contains("/") {
                                 let numbers = before.split(separator: "/").compactMap { Int($0) }
-                                if numbers.count == 2 && numbers[0] == 5 && numbers[1] == 3 {
+                                if numbers.count == 3 && numbers[0] == 0 && numbers[1] == 6 { // numbers.count -> How many numbers on the before side of the equals sign; numbers[0] & [1] -> array values
                                     HStack {
                                         Text("\(before) = \(after)")
                                             .bold()

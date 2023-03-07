@@ -462,7 +462,7 @@ struct ContentView: View {
                     
                     Button(action: {
                         // Call function to evaluate enteredExpression box
-                        if self.evaluateExpression(self.enteredExpression1)! == self.evaluateExpression(self.enteredExpression2)! {
+                        if evaluateExpression(enteredExpression1)! == evaluateExpression(enteredExpression2)! {
                             self.result = "Expressions are equal"
                             self.expressionBool = true
                         } else {
@@ -501,7 +501,7 @@ struct ContentView: View {
                     .tint(.accentColor)
                     .font(.title)
                 }
-                
+                // Code to determine if the day only contains one digit
                 VStack {
                     Button(action: {
                         let today = Date()
