@@ -16,6 +16,7 @@ struct YesterdaySolution: View {
     @State private var month1: Int = 0
     @State private var year1: Int = 0
     @State private var year2: Int = 0
+    @State var red = false
     var body: some View {
         
         VStack {
@@ -46,42 +47,68 @@ struct YesterdaySolution: View {
             
             VStack {
                 
+                // numbers.count -> How many numbers on the before side of the equals sign; numbers[0] & [1] -> array values
+                
                 List(generatePermutations().filter { permutation in
                     let count = permutation.filter { $0 == "=" }.count
                     let lastIndex = permutation.index(before: permutation.endIndex)
                     return count == 1 && permutation[lastIndex] != "="
                 }, id: \.self) { permutation in
                     if let (before, after) = splitPermutation(permutation) {
-                        let firstValue = evaluateExpression(before)
-                        let secondValue = evaluateExpression(after)
-                        if firstValue == secondValue {
-                            if before.contains("/") {
-                                let numbers = before.split(separator: "/").compactMap { Int($0) }
-                                if numbers.count == 3 && numbers[0] == 0 && numbers[1] == 6 { // numbers.count -> How many numbers on the before side of the equals sign; numbers[0] & [1] -> array values
-                                    HStack {
-                                        Text("\(before) = \(after)")
-                                            .bold()
-                                            .italic()
-                                            .background(Color(.red))
-                                    }
-                                }
-                            }
-                            HStack {
-                                Text("\(before) = \(after)")
-                                    .bold()
-                                    .italic()
-                                    .background(Color(.systemGreen))
-                            }
-                        } else {
-                            HStack {
-                                Text("\(before) = \(after)")
-                            }
+//                        let firstValue = evaluateExpression(before)
+//                        let secondValue = evaluateExpression(after)
+//                        if firstValue == secondValue {
+//                            if before.contains("/") {
+//                                let numbers = before.split(separator: "/").compactMap { Int($0) }
+//                                if numbers.count >= 2 && numbers[1] == 7 && numbers[2] == 3 {
+//                                    HStack {
+//                                        Text("\(before) = \(after)")
+//                                            .bold()
+//                                            .italic()
+//                                            .background(Color(.red))
+//                                    }
+//                                }
+//                            }
+//                            HStack {
+//                                Text("\(before) = \(after)")
+//                                    .bold()
+//                                    .italic()
+//                                    .background(Color(.systemGreen))
+//                            }
+//                        } else {
+//                            HStack {
+//                                Text("\(before) = \(after)")
+//                            }
+//                        }
+                        HStack {
+                            Text("\(before) = \(after)")
+                                .background(foregroundColor(for: permutation))
                         }
                     }
+                    
                 }
+                
+
+                
+
             }
         }
     }
+    
+    func foregroundColor(for permutation: String) -> Color {
+        guard let (before, after) = splitPermutation(permutation) else {
+            return .primary
+        }
+        
+        let firstValue = evaluateExpression(before)
+        let secondValue = evaluateExpression(after)
+//        return firstValue == secondValue ? .green : .accentColor
+        if firstValue == secondValue {
+            return .green
+        } else {
+            return .accentColor
+        }
+    } // Has to return colour outside of if statement
 
     func generatePermutations() -> [String] {
         let numbers = [day1, day2, month1, year1, year2]
@@ -92,6 +119,21 @@ struct YesterdaySolution: View {
                 for op3 in operators {
                     for op4 in operators {
                         let permutation = "\(numbers[0])\(op1)\(numbers[1])\(op2)\(numbers[2])\(op3)\(numbers[3])\(op4)\(numbers[4])"
+
+                        let count = permutation.filter { $0 == "=" }.count
+                        let lastIndex = permutation.index(before: permutation.endIndex)
+                        if count == 1 && permutation[lastIndex] != "=" {
+                            if let (before, after) = splitPermutation(permutation) {
+                                let firstValue = evaluateExpression(before)
+                                let secondValue = evaluateExpression(after)
+                                if firstValue == secondValue {
+                                    // SwiftUI - Print this in a list and highlight it green
+                                } else {
+                                    // SwiftUI - Prin this in a list
+                                }
+                            }
+                        }
+
                         result.append(permutation)
                     }
                 }
