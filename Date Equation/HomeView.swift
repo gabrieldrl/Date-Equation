@@ -96,6 +96,18 @@ struct HomeView: View {
                             Image(systemName: "calendar")
                         }
                     }
+                    NavigationLink {
+                        CustomSolution()
+                            .navigationTitle("Custom Solution")
+                    } label: {
+                        HStack {
+                            Text("Custom Solution")
+                            Text("[In-Progress]")
+                                .foregroundColor(.gray)
+                            Spacer()
+                            Image(systemName: "calendar")
+                        }
+                    }
                 }
 
             }
