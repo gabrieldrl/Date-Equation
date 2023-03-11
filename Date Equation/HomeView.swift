@@ -108,6 +108,17 @@ struct HomeView: View {
                             Image(systemName: "calendar")
                         }
                     }
+                    NavigationLink {
+                        TriSqrNumbers()
+                            .navigationTitle("Triangle Square Numbers")
+                    } label: {
+                        HStack {
+                            Text("Triangle Square Numbers")
+                            Text("[In-Progress]")
+                                .foregroundColor(.gray)
+                            Spacer()
+                        }
+                    }
                 }
 
             }
