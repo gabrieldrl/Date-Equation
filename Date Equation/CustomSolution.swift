@@ -57,11 +57,6 @@ struct CustomSolution: View {
                         .padding()
                     }
                 }
-                
-                
-                
-                Text("Currently, when dividing numbers the system will only take it in Int form, not Float.")
-                    .padding()
             }
             
             
@@ -116,8 +111,7 @@ struct CustomSolution: View {
         }
     }
     
-    // TODO: [] - filter out any decimal divisions
-    //              - numbersb[1] = {day IF day is not divisable by numbersb[2]}
+    // TODO: [] - Add the rest of the month IF statements
     
     func foregroundColor(for permutation: String) -> Color { // Make sure to ALWAYS return a colour
         guard let (before, after) = splitPermutation(permutation) else {
@@ -129,11 +123,9 @@ struct CustomSolution: View {
 //        return firstValue == secondValue ? .green : .accentColor <--- OLD
         if firstValue == secondValue {
             if before.contains("/") || after.contains("/") {
-                if day1 == 0 {
+
                     let numbersb = before.split(separator: "/").compactMap { Int($0) }
                     let numbersa = after.split(separator: "/").compactMap { Int($0) }
-                    
-                    
                     // After Correct
                     
                     if numbersa.count == 1 || numbersa.count == 2 || numbersa.count == 3 || numbersa.count == 4 {
@@ -178,10 +170,7 @@ struct CustomSolution: View {
                             }
                         }
                     }
-                    
-                    
-                    
-                    
+
                     if beforecorrect == false {
                         return .cyan
                     }
@@ -189,8 +178,7 @@ struct CustomSolution: View {
                     if beforecorrect == true && aftercorrect == true {
                         return .green
                     }
-                    
-                }
+                
             }
             return .green
         } else {

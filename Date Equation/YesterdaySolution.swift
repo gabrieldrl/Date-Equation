@@ -110,11 +110,9 @@ struct YesterdaySolution: View {
 //        return firstValue == secondValue ? .green : .accentColor <--- OLD
         if firstValue == secondValue {
             if before.contains("/") || after.contains("/") {
-                if day1 == 0 {
+
                     let numbersb = before.split(separator: "/").compactMap { Int($0) }
                     let numbersa = after.split(separator: "/").compactMap { Int($0) }
-                    
-                    
                     // After Correct
                     
                     if numbersa.count == 1 || numbersa.count == 2 || numbersa.count == 3 || numbersa.count == 4 {
@@ -140,7 +138,7 @@ struct YesterdaySolution: View {
                                 return .yellow
                             }
                         }
-                        if month1 == 3 { // Repeat, chaging month1 value to all months
+                        if month1 == 3 { // <-- Current
                             if day2/3 == 1 || day2/3 == 2 || day2/3 == 3 {
                                 beforecorrect = true
                                 return .yellow
@@ -159,10 +157,7 @@ struct YesterdaySolution: View {
                             }
                         }
                     }
-                    
-                    
-                    
-                    
+
                     if beforecorrect == false {
                         return .cyan
                     }
@@ -170,8 +165,7 @@ struct YesterdaySolution: View {
                     if beforecorrect == true && aftercorrect == true {
                         return .green
                     }
-                    
-                }
+                
             }
             return .green
         } else {
