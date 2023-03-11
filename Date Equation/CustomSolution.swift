@@ -7,14 +7,6 @@
 
 import SwiftUI
 
-struct DateValues {
-    var day1: Binding<Int>
-    var day2: Binding<Int>
-    var month1: Binding<Int>
-    var year1: Binding<Int>
-    var year2: Binding<Int>
-}
-
 struct CustomSolution: View {
     @State private var yesterday = Calendar.current.date(byAdding: .day, value: -1, to: Date())!
     @State private var dateFormatter = DateFormatter()
@@ -27,47 +19,46 @@ struct CustomSolution: View {
     @State var red = false
     @State var beforecorrect = false
     @State var aftercorrect = false
-    @State var dateValues = DateValues(day1: .constant(0),
-                                            day2: .constant(0),
-                                            month1: .constant(0),
-                                            year1: .constant(0),
-                                            year2: .constant(0))
+    @State private var isShowingDateInput = false
+        @State private var dateValues = DateValues()
+        @State private var calculatedResult = ""
     var body: some View {
         
         VStack {
             VStack {
                 HStack {
-                    VStack {
+                    HStack {
                         Button(action: {
 //                            let components = calendar.dateComponents([.day, .month, .year], from: yesterday)
-//                            day1 = 0
-//                            day2 = 8
-//                            month1 = 3
-//                            year1 = 2
-//                            year2 = 3
-                            let day1 = dateValues.day1.wrappedValue
-                            let day2 = dateValues.day2.wrappedValue
-                            let month1 = dateValues.month1.wrappedValue
-                            let year1 = dateValues.year1.wrappedValue
-                            let year2 = dateValues.year2.wrappedValue
+//                            let day1 = dateValues.day1.wrappedValue
+//                            let day2 = dateValues.day2.wrappedValue
+//                            let month1 = dateValues.month1.wrappedValue
+//                            let year1 = dateValues.year1.wrappedValue
+//                            let year2 = dateValues.year2.wrappedValue
+                            isShowingDateInput = true
+                        }) {
+                            Text("Edit Values")
+                        }
+                        .buttonStyle(.bordered)
+                        .sheet(isPresented: $isShowingDateInput, content: {
+                            DateInputView(dateValues: $dateValues, isPresented: $isShowingDateInput)
+                        })
+                        .padding()
+                        Button(action: {
+                            day1 = dateValues.day1
+                            day2 = dateValues.day2
+                            month1 = dateValues.month1
+                            year1 = dateValues.year1
+                            year2 = dateValues.year2
                         }) {
                             Text("Calculate")
                         }
-                        .buttonStyle(.bordered)
-                    }
-                    HStack {
-                        Text("(BIDMAS does not apply)")
+                        .buttonStyle(.borderedProminent)
+                        .padding()
                     }
                 }
                 
-                VStack {
-                    Stepper("Day 1: \(dateValues.day1.wrappedValue)", value: dateValues.day1, in: 0...31)
-                    Stepper("Day 2: \(dateValues.day2.wrappedValue)", value: dateValues.day2, in: 0...31)
-                    Stepper("Month 1: \(dateValues.month1.wrappedValue)", value: dateValues.month1, in: 0...12)
-                    Stepper("Year 1: \(dateValues.year1.wrappedValue)", value: dateValues.year1, in: 0...99)
-                    Stepper("Year 2: \(dateValues.year2.wrappedValue)", value: dateValues.year2, in: 0...99)
-                }
-                .padding()
+                
                 
                 Text("Currently, when dividing numbers the system will only take it in Int form, not Float.")
                     .padding()
@@ -252,6 +243,37 @@ struct CustomSolution: View {
         let expression = NSExpression(format: expression)
         return expression.expressionValue(with: nil, context: nil) as? Double
     }
+}
+
+struct DateInputView: View {
+    @Binding var dateValues: DateValues
+    @Binding var isPresented: Bool
+
+    var body: some View {
+        VStack {
+            Stepper("Day 1: \(dateValues.day1)", value: $dateValues.day1.animation(), in: 0...31)
+            Stepper("Day 2: \(dateValues.day2)", value: $dateValues.day2.animation(), in: 0...31)
+            Stepper("Month 1: \(dateValues.month1)", value: $dateValues.month1.animation(), in: 0...12)
+            Stepper("Year 1: \(dateValues.year1)", value: $dateValues.year1.animation(), in: 0...99)
+            Stepper("Year 2: \(dateValues.year2)", value: $dateValues.year2.animation(), in: 0...99)
+
+            Button(action: {
+                isPresented = false
+            }) {
+                Text("Done")
+            }
+            .buttonStyle(.bordered)
+            .padding()
+        }
+    }
+}
+
+struct DateValues {
+    var day1 = 0
+    var day2 = 0
+    var month1 = 0
+    var year1 = 0
+    var year2 = 0
 }
 
 
