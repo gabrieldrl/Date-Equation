@@ -126,51 +126,66 @@ struct CustomSolution: View {
 
                     let numbersb = before.split(separator: "/").compactMap { Int($0) }
                     let numbersa = after.split(separator: "/").compactMap { Int($0) }
-                    // After Correct
                     
-                    if numbersa.count == 1 || numbersa.count == 2 || numbersa.count == 3 || numbersa.count == 4 {
-                        if year2 == 3 {
-                            if year1/3 == 1 || year1/3 == 2 {
-                                aftercorrect = true
-                                return .yellow
-                            }
-                            return .red
-                        }
+                // Year1/Year2
+                
+                if year1 == 2 {
+                    if year2/2 != 1 {
+                        return .red
                     }
+                }
                     
                     // Before correct
                     
-                    if numbersb.count == 3 || numbersb.count == 4 {
-                        if month1 == 1 {
+                if numbersb.count == 3 || numbersb.count == 4 {
+                    if month1 == 1 {
+                        beforecorrect = true
+                        return .yellow
+                    }
+                    if month1 == 2 {
+                        if day2/2 == 1 || day2/2 == 2 || day2/2 == 3 || day2/2 == 4 {
                             beforecorrect = true
                             return .yellow
                         }
-                        if month1 == 2 {
-                            if day2/2 == 1 || day2/2 == 2 || day2/2 == 3 || day2/2 == 4 {
-                                beforecorrect = true
-                                return .yellow
-                            }
-                        }
-                        if month1 == 3 { // <-- Current
-                            if day2/3 == 1 || day2/3 == 2 || day2/3 == 3 {
-                                beforecorrect = true
-                                return .yellow
-                            }
-                        }
-                        if month1 == 4 {
-                            if day2/4 == 1 || day2/4 == 2 {
-                                beforecorrect = true
-                                return .yellow
-                            }
-                        }
-                        if month1 == 5 {
-                            if day2/5 == 1 {
-                                beforecorrect = true
-                                return .yellow
-                            }
+                    }
+                    if month1 == 3 { // <-- Current
+                        if day2/3 == 1 || day2/3 == 2 || day2/3 == 3 {
+                            beforecorrect = true
+                            return .yellow
                         }
                     }
-
+                    if month1 == 4 {
+                        if day2/4 == 1 || day2/4 == 2 {
+                            beforecorrect = true
+                            return .yellow
+                        }
+                    }
+                    if month1 == 5 {
+                        if day2/5 == 1 {
+                            beforecorrect = true
+                            return .yellow
+                        }
+                    }
+                    if month1 == 6 {
+                        if day2/6 == 1 {
+                            beforecorrect = true
+                            return .yellow
+                        }
+                    }
+                }
+                
+                // After Correct
+                
+                if numbersa.count == 1 || numbersa.count == 2 || numbersa.count == 3 || numbersa.count == 4 {
+                    if year2 == 3 {
+                        if year1/3 == 1 || year1/3 == 2 {
+                            aftercorrect = true
+                            return .yellow
+                        }
+                        return .red
+                    }
+                }
+    
                     if beforecorrect == false {
                         return .cyan
                     }
