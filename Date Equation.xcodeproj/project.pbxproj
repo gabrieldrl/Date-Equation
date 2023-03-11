@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		1945E9D029BBB9F300F343AC /* CustomSolution.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1945E9CF29BBB9F300F343AC /* CustomSolution.swift */; };
 		195EB2F929A5275000CE7665 /* YesterdaySolution.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195EB2F829A5275000CE7665 /* YesterdaySolution.swift */; };
+		19987F5629BCE4570004BAC2 /* TriSqrNumbers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19987F5529BCE4570004BAC2 /* TriSqrNumbers.swift */; };
 		19A5477C29B4EB9200D56BE5 /* TodaySolution.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19A5477B29B4EB9200D56BE5 /* TodaySolution.swift */; };
 		19B3616B2999734C00B73EB9 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B3616A2999734C00B73EB9 /* HomeView.swift */; };
 		19B633AF29941D2F000D0D17 /* Date_EquationApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B633AE29941D2F000D0D17 /* Date_EquationApp.swift */; };
@@ -23,6 +24,7 @@
 /* Begin PBXFileReference section */
 		1945E9CF29BBB9F300F343AC /* CustomSolution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomSolution.swift; sourceTree = "<group>"; };
 		195EB2F829A5275000CE7665 /* YesterdaySolution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YesterdaySolution.swift; sourceTree = "<group>"; };
+		19987F5529BCE4570004BAC2 /* TriSqrNumbers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriSqrNumbers.swift; sourceTree = "<group>"; };
 		19A5477B29B4EB9200D56BE5 /* TodaySolution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodaySolution.swift; sourceTree = "<group>"; };
 		19B3616A2999734C00B73EB9 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		19B633AB29941D2F000D0D17 /* Date Equation.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Date Equation.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -73,6 +75,7 @@
 				195EB2F829A5275000CE7665 /* YesterdaySolution.swift */,
 				19A5477B29B4EB9200D56BE5 /* TodaySolution.swift */,
 				1945E9CF29BBB9F300F343AC /* CustomSolution.swift */,
+				19987F5529BCE4570004BAC2 /* TriSqrNumbers.swift */,
 				19B3616A2999734C00B73EB9 /* HomeView.swift */,
 				19B633B229941D32000D0D17 /* Assets.xcassets */,
 				19B633B429941D32000D0D17 /* Preview Content */,
@@ -167,6 +170,7 @@
 				19CDFB8F299D561A0069457C /* HowToPlay.swift in Sources */,
 				19B633B129941D2F000D0D17 /* ContentView.swift in Sources */,
 				19B633AF29941D2F000D0D17 /* Date_EquationApp.swift in Sources */,
+				19987F5629BCE4570004BAC2 /* TriSqrNumbers.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
