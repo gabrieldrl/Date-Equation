@@ -137,38 +137,62 @@ struct CustomSolution: View {
                     
                     // Before correct
                     
+//                if numbersb.count == 2 {
+////                    if day1 == 1 { // Day is between 10 and 19
+//////                        if 1/day2 == 0 || 1/day2 == 1 {
+//////                            let numb2 = true
+//////                            return .yellow
+//////                        }
+////                        return .brown
+////                    }
+//                    if day2 == 1 {
+//                        return .brown
+//                    }
+//                    if day2 == 2 {
+//                        if day1/2 == 1 {
+//                            return .brown
+//                        }
+//                    }
+//                }
+            
                 if numbersb.count == 3 || numbersb.count == 4 {
                     if month1 == 1 {
-                        beforecorrect = true
+                        let numb34 = true
+//                        beforecorrect = true
                         return .yellow
                     }
                     if month1 == 2 {
                         if day2/2 == 1 || day2/2 == 2 || day2/2 == 3 || day2/2 == 4 {
-                            beforecorrect = true
+                            let numb34 = true
+//                            beforecorrect = true
                             return .yellow
                         }
                     }
-                    if month1 == 3 { // <-- Current
+                    if month1 == 3 {
                         if day2/3 == 1 || day2/3 == 2 || day2/3 == 3 {
-                            beforecorrect = true
+                            let numb34 = true
+//                            beforecorrect = true
                             return .yellow
                         }
                     }
-                    if month1 == 4 {
+                    if month1 == 4 { // <-- Current
                         if day2/4 == 1 || day2/4 == 2 {
-                            beforecorrect = true
+                            let numb34 = true
+//                            beforecorrect = true
                             return .yellow
                         }
                     }
                     if month1 == 5 {
                         if day2/5 == 1 {
-                            beforecorrect = true
+                            let numb34 = true
+//                            beforecorrect = true
                             return .yellow
                         }
                     }
                     if month1 == 6 {
                         if day2/6 == 1 {
-                            beforecorrect = true
+                            let numb34 = true
+//                            beforecorrect = true
                             return .yellow
                         }
                     }

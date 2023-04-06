@@ -114,8 +114,8 @@ struct HomeView: View {
                     } label: {
                         HStack {
                             Text("Triangle Square Numbers")
-                            Text("[In-Progress]")
-                                .foregroundColor(.gray)
+                            Text("[Completed]")
+                                .foregroundColor(.green)
                             Spacer()
                         }
                     }
